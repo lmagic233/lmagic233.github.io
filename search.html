@@ -1,0 +1,47 @@
+---
+layout: default
+title: 搜索
+permalink: /search/
+---
+<article class="page">
+  <header class="page-header">
+    <p class="eyebrow">Search</p>
+    <h1>搜索</h1>
+    <div class="search-box">
+      <input id="q" type="search" placeholder="输入标题或正文关键词…" autocomplete="off" autofocus>
+    </div>
+    <p class="search-hint">共 {{ site.posts.size }} 篇，输入即搜，支持中文。</p>
+  </header>
+  <div id="results"></div>
+</article>
+<script>
+(function () {
+  var input = document.getElementById('q');
+  var box = document.getElementById('results');
+  var data = null;
+  function load() {
+    if (data) return Promise.resolve(data);
+    return fetch('/search.json').then(function (r) { return r.json(); }).then(function (j) { data = j; return j; });
+  }
+  function esc(s) { return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+  function render(items, q) {
+    if (!q) { box.innerHTML = ''; return; }
+    if (!items.length) { box.innerHTML = '<p class="muted">没有找到匹配的文章。</p>'; return; }
+    box.innerHTML = items.slice(0, 60).map(function (p) {
+      return '<div class="search-result"><a href="' + p.u + '">' + esc(p.t) + '</a>' +
+        '<div class="s-meta">' + p.d + ' · ' + esc(p.c) + '</div>' +
+        '<div class="muted" style="font-size:14px">' + esc(p.x) + '</div></div>';
+    }).join('');
+  }
+  input.addEventListener('input', function () {
+    var q = input.value.trim().toLowerCase();
+    if (!q) { render([], ''); return; }
+    load().then(function (all) {
+      var hit = all.filter(function (p) {
+        return p.t.toLowerCase().indexOf(q) > -1 || p.x.toLowerCase().indexOf(q) > -1;
+      });
+      render(hit, q);
+    });
+  });
+})();
+</script>

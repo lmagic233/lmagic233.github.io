@@ -1,0 +1,12 @@
+<footer class="site-footer">
+  <div class="wrap">
+    <p>
+      © {{ site.time | date: '%Y' }} {{ site.author }}{% if site.tagline %} · {{ site.tagline }}{% endif %}
+    </p>
+    <p class="muted">
+      文章采用 <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.zh" rel="license noopener" target="_blank">CC BY-SA 4.0</a> 许可 ·
+      <a href="{{ '/feed.xml' | relative_url }}">RSS</a> ·
+      <a href="https://github.com/{{ site.github_username }}" target="_blank" rel="noopener">GitHub</a>
+    </p>
+  </div>
+</footer>

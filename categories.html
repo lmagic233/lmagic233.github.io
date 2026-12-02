@@ -1,0 +1,21 @@
+---
+layout: default
+title: 文集
+permalink: /categories/
+---
+<article class="page">
+  <header class="page-header">
+    <p class="eyebrow">Categories</p>
+    <h1>文集</h1>
+    <p class="muted">共 {{ site.categories.size }} 个文集、{{ site.posts.size }} 篇文章，与简书上的分类保持一致。</p>
+  </header>
+  <div class="cat-grid">
+    {% for c in site.data.categories %}
+    {% assign items = site.categories[c.name] %}
+    <a class="cat-card" href="/categories/{{ c.slug }}/">
+      <b>{{ c.name }}</b>
+      <span>{{ items.size }} 篇</span>
+    </a>
+    {% endfor %}
+  </div>
+</article>

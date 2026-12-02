@@ -1,0 +1,23 @@
+---
+layout: default
+title: 归档
+permalink: /archive/
+---
+<article class="page">
+  <header class="page-header">
+    <p class="eyebrow">Archive</p>
+    <h1>归档</h1>
+    <p class="muted">按年份排列的全部 {{ site.posts.size }} 篇文章。</p>
+  </header>
+  {% assign by_year = site.posts | group_by_exp: "p", "p.date | date: '%Y'" %}
+  {% for year in by_year %}
+  <section class="archive-year">
+    <h2>{{ year.name }} <span class="muted" style="font-size:14px;font-weight:400">· {{ year.items.size }} 篇</span></h2>
+    <ul class="post-list">
+      {% for post in year.items %}
+      <li><time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%m-%d" }}</time><a href="{{ post.url }}">{{ post.title }}</a></li>
+      {% endfor %}
+    </ul>
+  </section>
+  {% endfor %}
+</article>

@@ -1,1 +1,63 @@
-theme: jekyll-theme-hacker
+title: LittleMagic
+tagline: 数据 / AI / 系统 的工程笔记
+description: LittleMagic 的技术博客，记录数据平台、AI 基础设施与系统底层的学习与实践。
+author: LittleMagic
+lang: zh-CN
+timezone: Asia/Shanghai
+url: https://lmagic233.github.io
+baseurl: ""
+github_username: lmagic233
+
+permalink: /posts/:year/:month/:day/:title/
+future: true
+
+markdown: kramdown
+highlighter: rouge
+kramdown:
+  input: GFM
+  hard_wrap: false
+  auto_ids: true
+  toc_levels: [2, 3]
+  syntax_highlighter: rouge
+  entity_output: as_char
+
+plugins:
+  - jekyll-feed
+  - jekyll-seo-tag
+  - jekyll-sitemap
+  - jekyll-paginate
+
+paginate: 20
+paginate_path: /page:num/
+
+defaults:
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: post
+  - scope:
+      path: "_pages"
+      type: pages
+    values:
+      layout: page
+
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - vendor
+  - node_modules
+
+# giscus comments (fill repo_id / category_id after enabling Discussions)
+giscus:
+  enabled: true
+  repo: lmagic233/lmagic233.github.io
+  repo_id: ""
+  category: Announcements
+  category_id: ""
+  mapping: pathname
+  reactions_enabled: "1"
+  input_position: top
+  theme: preferred_color_scheme
+  lang: zh-CN

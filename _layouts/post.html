@@ -1,0 +1,54 @@
+---
+layout: default
+---
+<article class="post">
+  <header class="post-header">
+    <h1 class="post-title">{{ page.title }}</h1>
+    <div class="post-meta">
+      <span>发布于 <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%Y-%m-%d %H:%M" }}</time></span>
+      {% assign upd = page.last_modified_at | default: page.date %}
+      {% if upd and upd != page.date %}
+      <span>· 更新于 <time datetime="{{ upd | date_to_xmlschema }}">{{ upd | date: "%Y-%m-%d %H:%M" }}</time></span>
+      {% endif %}
+      {% if page.category %}<span>· <a class="chip" href="/categories/{{ page.category_slug }}/">{{ page.category }}</a></span>{% endif %}
+      {% if page.wordage %}<span>· {{ page.wordage }} 字</span>{% endif %}
+    </div>
+  </header>
+
+  <details class="toc" id="toc" hidden>
+    <summary>目录</summary>
+    <ul></ul>
+  </details>
+
+  <div class="prose" id="post-content">
+    {{ content }}
+  </div>
+
+  <footer class="post-footer">
+    {% if page.source %}<p class="muted">本文最初发布于 <a href="{{ page.source }}" target="_blank" rel="noopener">简书</a>，现迁移至本站。</p>{% endif %}
+    {% assign same = site.categories[page.category] %}
+    <nav class="post-nav">
+      {% if page.previous %}<a class="prev" href="{{ page.previous.url }}"><span class="muted">上一篇</span>{{ page.previous.title }}</a>{% endif %}
+      {% if page.next %}<a class="next" href="{{ page.next.url }}"><span class="muted">下一篇</span>{{ page.next.title }}</a>{% endif %}
+    </nav>
+  </footer>
+
+  {% if site.giscus.enabled and site.giscus.repo_id != "" %}
+  <section class="comments">
+    <h2 class="comments-title">评论</h2>
+    <script src="https://giscus.app/client.js"
+      data-repo="{{ site.giscus.repo }}"
+      data-repo-id="{{ site.giscus.repo_id }}"
+      data-category="{{ site.giscus.category }}"
+      data-category-id="{{ site.giscus.category_id }}"
+      data-mapping="{{ site.giscus.mapping }}"
+      data-reactions-enabled="{{ site.giscus.reactions_enabled }}"
+      data-input-position="{{ site.giscus.input_position }}"
+      data-theme="{{ site.giscus.theme }}"
+      data-lang="{{ site.giscus.lang }}"
+      crossorigin="anonymous"
+      async>
+    </script>
+  </section>
+  {% endif %}
+</article>

@@ -1,0 +1,19 @@
+---
+layout: default
+---
+{% assign cat = site.categories[page.category] %}
+<article class="page">
+  <header class="page-header">
+    <p class="eyebrow">文集</p>
+    <h1>{{ page.category }}</h1>
+    <p class="muted">共 {{ cat.size }} 篇</p>
+  </header>
+  <ul class="post-list">
+    {% for post in cat %}
+    <li>
+      <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%Y-%m-%d" }}</time>
+      <a href="{{ post.url }}">{{ post.title }}</a>
+    </li>
+    {% endfor %}
+  </ul>
+</article>

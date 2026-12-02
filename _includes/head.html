@@ -1,0 +1,18 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% if page.title %}{{ page.title }} · {{ site.title }}{% else %}{{ site.title }} · {{ site.tagline }}{% endif %}</title>
+{% if page.description %}<meta name="description" content="{{ page.description | escape }}">{% elsif page.excerpt %}<meta name="description" content="{{ page.excerpt | strip_html | strip_newlines | truncate: 140 | escape }}">{% else %}<meta name="description" content="{{ site.description | escape }}">{% endif %}
+<link rel="canonical" href="{{ page.url | absolute_url }}">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/atom+xml" title="{{ site.title }}" href="{{ '/feed.xml' | absolute_url }}">
+<link rel="stylesheet" href="/assets/css/style.css?v={{ site.time | date: '%s' }}">
+<script>
+  (function () {
+    try {
+      var t = localStorage.getItem('theme');
+      if (!t) t = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      document.documentElement.setAttribute('data-theme', t);
+    } catch (e) {}
+  })();
+</script>
+{% seo title=false %}

@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://lmagic233.github.io/sitemap.xml
