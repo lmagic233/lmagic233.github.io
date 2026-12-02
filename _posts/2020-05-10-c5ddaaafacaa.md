@@ -2,6 +2,8 @@
 title: "「听妈妈的话」"
 date: 2020-05-10 23:19:01 +0800
 last_modified_at: 2020-05-31 11:39:22 +0800
+updated_differs: true
+excerpt: "今天是母亲节，祝妈妈节日快乐 挑了好几首英语、日语、西语的关于母亲的歌，都多少不尽人意，最终还是选这首经典华语老歌吧（笑 https://y.qq.com/n/yqq/song/002hXDfk0LX9KO.html?ADTAG=h5 pl…"
 category: "歌词翻译"
 category_slug: lyrics
 permalink: /posts/2020/05/10/c5ddaaafacaa/

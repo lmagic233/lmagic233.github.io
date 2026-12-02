@@ -29,6 +29,17 @@ bundle exec jekyll serve
 
 不装 Ruby 也可以直接推到 GitHub，Pages 会自动构建。
 
+## 部署方式
+
+仓库里同时支持两条发布路径，二选一：
+
+1. **GitHub Actions（推荐）**：`.github/workflows/pages.yml`。到 Settings → Pages → Build and deployment，
+   Source 选 **GitHub Actions**，之后每次 push 都会自动构建并发布，日志在 Actions 页可查。
+2. **分支构建**：Source 选 **Deploy from a branch** → `master` → `/` (root)。
+
+> 注意：GitHub Pages 的构建依赖 GitHub Actions。如果账号的 Actions 被禁用，
+> 两条路径都无法生成网站，需要先让 GitHub 恢复账号的 Actions 权限。
+
 ## 写新文章
 
 在 `_posts/` 新建 `YYYY-MM-DD-<slug>.md`，front matter 至少包含：

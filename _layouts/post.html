@@ -6,9 +6,8 @@ layout: default
     <h1 class="post-title">{{ page.title }}</h1>
     <div class="post-meta">
       <span>发布于 <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%Y-%m-%d %H:%M" }}</time></span>
-      {% assign upd = page.last_modified_at | default: page.date %}
-      {% if upd and upd != page.date %}
-      <span>· 更新于 <time datetime="{{ upd | date_to_xmlschema }}">{{ upd | date: "%Y-%m-%d %H:%M" }}</time></span>
+      {% if page.updated_differs %}
+      <span>· 更新于 <time datetime="{{ page.last_modified_at | date_to_xmlschema }}">{{ page.last_modified_at | date: "%Y-%m-%d %H:%M" }}</time></span>
       {% endif %}
       {% if page.category %}<span>· <a class="chip" href="/categories/{{ page.category_slug }}/">{{ page.category }}</a></span>{% endif %}
       {% if page.wordage %}<span>· {{ page.wordage }} 字</span>{% endif %}
@@ -33,7 +32,7 @@ layout: default
     </nav>
   </footer>
 
-  {% if site.giscus.enabled and site.giscus.repo_id != "" %}
+  {% if site.giscus.enabled and site.giscus.repo_id != "" and site.giscus.category_id != "" %}
   <section class="comments">
     <h2 class="comments-title">评论</h2>
     <script src="https://giscus.app/client.js"
